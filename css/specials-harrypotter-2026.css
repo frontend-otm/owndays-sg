@@ -1,0 +1,227 @@
+@font-face {
+  font-family: "Harry Beast";
+  src: url("https://storage.owndays.com/fonts/HarryBeast/HarryBeast-Standard.woff2") format("woff2"),
+    url("https://storage.owndays.com/fonts/HarryBeast/HarryBeast-Standard.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* specials.css sets "overflow: visible clip" (= y clipped) which blocks vertical scroll; same fix as the 2025 page */
+html,
+body {
+  overflow: clip visible !important;
+}
+
+/* gap before footer */
+main.l-content:has(.l-hp26) {
+  margin-bottom: 0;
+}
+
+.l-hp26 {
+  /* Figma: Source Han Serif Medium = Noto Serif JP */
+  font-family: "Noto Serif JP", serif;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: clip;
+}
+
+.l-hp26 *,
+.l-hp26 ::before,
+.l-hp26 ::after {
+  box-sizing: border-box;
+}
+
+.l-hp26 :where(h1, h2, h3, h4, h5, h6, button) {
+  font-family: inherit;
+}
+
+.l-hp26 a {
+  transition: opacity 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.l-hp26 a img {
+  transition: none;
+}
+
+.l-hp26 .hp26-hb {
+  font-family: "Harry Beast", serif;
+  font-weight: 400;
+}
+
+.l-hp26 .hp26-copyright {
+  font-family: myriad-pro, sans-serif;
+  font-weight: 400;
+}
+
+/* Figma gold gradient (8 stops) */
+.l-hp26 .hp26-gold-text {
+  background: linear-gradient(90deg, #e7c070 0%, #b3812a 13.462%, #d99e38 27.885%, #e7c470 40.865%, #f7e486 56.731%, #b3812a 72.115%, #f7e486 85.096%, #d09d43 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  /* background-clip:text only paints inside the box: with a line-height smaller than the font (Figma SHARE 50px / lh 32px)
+     the glyph tops/bottoms were cut off. Extend the box and cancel it with a negative margin so the layout stays the same. */
+  padding-block: 0.3em;
+  margin-block: -0.3em;
+}
+
+.l-hp26 .hp26-gold-ring {
+  padding: 1px;
+  background: linear-gradient(90deg, #e7c070 0%, #b3812a 13.46%, #d99e38 27.88%, #e7c470 40.87%, #f7e486 56.73%, #b3812a 72.12%, #f7e486 85.1%, #d09d43 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Hero vignette (same values as the JP page) */
+.l-hp26 .hp26-vignette {
+  --hp26-v: 50%;
+  background: radial-gradient(circle at center, rgba(5, 7, 33, 0) 0, rgba(5, 7, 33, 0) var(--hp26-v), rgba(5, 7, 33, 0.35) calc(var(--hp26-v) + 35%), rgba(5, 7, 33, 0.6) calc(var(--hp26-v) + 50%));
+}
+
+@media (max-width: 991px) {
+  .l-hp26 .hp26-vignette {
+    --hp26-v: 35%;
+  }
+}
+
+/* Hero: hidden until the JS intro starts; shows by itself after 6s if JS fails */
+@keyframes hp26-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+.l-hp26:not(.hp26-ready) [data-hp26-hero-bg] {
+  opacity: 0;
+  animation: hp26-failsafe 0s linear 6s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .l-hp26 [data-hp26-hero-bg] {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
+
+.l-hp26 .hp26-btn {
+  box-shadow: 0 0 10px rgba(231, 192, 112, 0.6);
+}
+
+/* Star-map pattern: Figma stretches the 4096px source to ~3933px wide.
+   Image left edge from the Figma frame: SP gifts -1187px, SP share -1247px (frame 390), PC -1247px (frame 1440).
+   "50%" in background-position already centres the image ((box - 3933px) / 2), so each offset is relative to that. */
+.l-hp26 .hp26-pattern {
+  background-image: url("https://assets.lenskart.com/images/2026/11/30/pattern.webp");
+  background-repeat: no-repeat;
+  background-size: 3933px 100%;
+  /* left = W/2 - 195 - 1187 = (W - 3933)/2 + 584.5 */
+  background-position: calc(50% + 584.5px) 0;
+  opacity: 0.5;
+}
+
+.l-hp26 .hp26-pattern--share {
+  background-size: 3933px 1519px;
+  /* left = W/2 - 195 - 1247 = (W - 3933)/2 + 524.5 */
+  background-position: calc(50% + 524.5px) 0;
+}
+
+@media (min-width: 768px) {
+  /* PC: left = W/2 - 720 - 1247 = (W - 3933)/2 - 0.5 → centred */
+  .l-hp26 .hp26-pattern,
+  .l-hp26 .hp26-pattern--share {
+    background-position: 50% 0;
+  }
+}
+
+/* Notes: "*" in its own column on SP, inline on PC */
+.l-hp26 .hp26-notes li {
+  position: relative;
+  padding-left: 24px;
+}
+
+.l-hp26 .hp26-notes li::before {
+  content: "*";
+  position: absolute;
+  left: 0;
+}
+
+@media (min-width: 768px) {
+  .l-hp26 .hp26-notes li {
+    padding-left: 0;
+  }
+
+  .l-hp26 .hp26-notes li::before {
+    position: static;
+    margin-right: 0.3em;
+  }
+}
+
+/* House Cup Plan A / Plan B */
+.l-hp26 .hp26-housecup__catch-b {
+  display: none;
+}
+
+.l-hp26 .hp26-housecup.is-planb .hp26-housecup__catch-a,
+.l-hp26 .hp26-housecup.is-planb .hp26-cup {
+  display: none;
+}
+
+.l-hp26 .hp26-housecup.is-planb .hp26-housecup__catch-b {
+  display: inline;
+}
+
+.l-hp26 .hp26-housecup.is-planb {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+@media (min-width: 1024px) {
+  .l-hp26 .hp26-housecup.is-planb {
+    padding-top: 114px;
+    padding-bottom: 114px;
+  }
+
+  .l-hp26 .hp26-housecup.is-planb .hp26-housecup__main {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    flex-shrink: 1;
+  }
+
+  .l-hp26 .hp26-housecup.is-planb .hp26-housecup__info,
+  .l-hp26 .hp26-housecup.is-planb .hp26-housecup__prize {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .l-hp26 .hp26-housecup.is-planb .hp26-housecup__prize img {
+    margin-top: 0;
+  }
+}
+
+/* House Cup ranking: keep the space while loading, fade in on first data */
+.l-hp26 .hp26-cup[data-state="loading"] [data-hp26-cup-list],
+.l-hp26 .hp26-cup[data-state="loading"] [data-hp26-cup-realtime] {
+  visibility: hidden;
+}
+
+.l-hp26 .hp26-cup [data-hp26-cup-list] {
+  transition: opacity 0.4s ease;
+}
+
+.l-hp26 [hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .l-hp26 * {
+    transition: none !important;
+  }
+}
