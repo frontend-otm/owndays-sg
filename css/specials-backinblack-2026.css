@@ -1,0 +1,69 @@
+@font-face {
+  font-family: 'Switzer';
+  src: url('https://storage.owndays.com/fonts/Switzer/Switzer-Regular.woff2') format('woff2'),
+    url('https://storage.owndays.com/fonts/Switzer/Switzer-Regular.woff') format('woff');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Founders Grotesk';
+  src: url('https://static.lenskart.com/media/owndays/fonts/FoundersGrotesk/FoundersGrotesk-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Founders Grotesk';
+  src: url('https://static.lenskart.com/media/owndays/fonts/FoundersGrotesk/FoundersGrotesk-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Tailwind preflight is off; the site's global CSS normally provides this, keep the page self-contained */
+.l-bib26 *,
+.l-bib26 *::before,
+.l-bib26 *::after {
+  box-sizing: border-box;
+}
+
+/* match the lighter iOS/Figma text rendering on macOS (same as other specials pages) */
+.l-bib26 {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* img height="" attributes otherwise override aspect-[..] (site CSS normally gives height:auto);
+   :where keeps specificity at 0 so h-[110%] / size-full utilities still win */
+:where(.l-bib26) img {
+  height: auto;
+}
+
+/* specials.css sets "overflow: visible clip" (= y clipped) which blocks vertical scroll; same fix as harrypotter-2026.
+   clip (not hidden) keeps the sticky KV working */
+html,
+body {
+  overflow: clip visible !important;
+}
+
+main.l-content {
+  overflow: clip;
+  margin-bottom: 0;
+}
+
+/* Figma: fade-up x blur(4px). AOS removes data-aos when prefers-reduced-motion disables it */
+[data-aos='bib26-blur-up'] {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate3d(0, 40px, 0);
+  transition-property: opacity, filter, transform;
+}
+
+[data-aos='bib26-blur-up'].aos-animate {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
