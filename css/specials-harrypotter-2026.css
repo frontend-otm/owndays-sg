@@ -18,6 +18,36 @@ main.l-content:has(.l-hp26) {
   margin-bottom: 0;
 }
 
+/*
+ * Guard against the Base (Next.js) CMS wrapper styles (hashed class, changes every CMS build, so never key off it):
+ *   <hash> a   { display: inherit !important }      → button lost its flex centring, FB icon became flex
+ *   <hash> img { margin-bottom: -4px }
+ *   <hash> p   { margin-bottom: 16px }               (max-width: 767px)
+ *   <hash>     { padding: 16px 16px 16px 22px }      (max-width: 767px) → LP not full-bleed on SP
+ * The doubled class raises specificity above them and keeps the rules inside this page.
+ */
+@media (max-width: 767px) {
+  :has(> * > .l-hp26) {
+    padding: 0 !important;
+  }
+}
+
+.l-hp26.l-hp26 a {
+  display: block !important;
+}
+
+.l-hp26.l-hp26 a.hp26-btn {
+  display: flex !important;
+}
+
+.l-hp26.l-hp26 img {
+  margin-bottom: 0;
+}
+
+.l-hp26.l-hp26 p {
+  margin-bottom: 0;
+}
+
 .l-hp26 {
   /* Figma: Source Han Serif Medium = Noto Serif JP */
   font-family: "Noto Serif JP", serif;
