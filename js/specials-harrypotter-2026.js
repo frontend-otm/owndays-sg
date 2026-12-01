@@ -111,6 +111,19 @@
     })(t0);
   }
 
+  // Colour bar (same as JP OES-5954): each house's segment width = its % of the total (all 0 → 25% each).
+  // It starts at 0 and grows with the count-up (2.2s) when the cup scrolls into view, then follows updates (1.2s).
+  var cupBar = null;
+  var cupSegs = cup ? Array.prototype.slice.call(cup.querySelectorAll('[data-hp26-cup-seg]')) : [];
+  function setCupBar(dur) {
+    if (!cupBar) return;
+    cupSegs.forEach(function (seg) {
+      seg.style.transition = dur && !reduceMotion ? 'width ' + dur + 'ms cubic-bezier(.25,.46,.45,.94)' : 'none';
+      seg.style.width = (cupBar[seg.getAttribute('data-hp26-cup-seg')] || 0) + '%';
+    });
+  }
+  if (!cupInView) cupSegs.forEach(function (seg) { seg.style.width = '0%'; });
+
   function renderCup(rankings) {
     var list = cup.querySelector('[data-hp26-cup-list]');
     var rows = Array.prototype.slice.call(list.querySelectorAll('[data-hp26-cup-row]'));
@@ -131,6 +144,11 @@
       if (it.raw !== prev) { dense++; prev = it.raw; }
       it.rank = dense;
     });
+
+    var sum = items.reduce(function (a, it) { return a + it.raw; }, 0);
+    cupBar = {};
+    items.forEach(function (it) { cupBar[it.id] = sum > 0 ? it.raw / sum * 100 : 25; });
+    if (cupInView) setCupBar(1200);
 
     items.forEach(function (it, i) {
       var row = list.querySelector('[data-hp26-cup-row="' + it.id + '"]');
@@ -219,6 +237,7 @@
       if (!en[0].isIntersecting) return;
       cupIO.disconnect();
       cupInView = true;
+      setCupBar(2200);
       cup.querySelectorAll('[data-hp26-cup-value][data-to]').forEach(function (v) { countUp(v, parseInt(v.getAttribute('data-to'), 10) || 0, 2200); });
     }, { rootMargin: '0px 0px -20% 0px' });
     cupIO.observe(cup);
