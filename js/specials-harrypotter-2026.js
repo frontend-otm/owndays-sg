@@ -16,12 +16,10 @@
   var clockOffset = 0;
   function now() { return Date.now() + clockOffset; }
 
-  // local testing only: ?now=2026-12-10T12:00:00+08:00 / ?mock=tie|zero|fail
+  // local testing only: ?now=2026-12-10T12:00:00+08:00
   var isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var params = new URLSearchParams(location.search);
   var testNow = isLocal && params.get('now');
-  var testMock = isLocal && params.get('mock');
-  if (testMock && /^[a-z0-9]+$/.test(testMock)) API = API.replace(/rankings\.json$/, 'rankings-' + testMock + '.json');
 
   function syncServerTime() {
     if (testNow && !isNaN(Date.parse(testNow))) { clockOffset = Date.parse(testNow) - Date.now(); return Promise.resolve(); }
@@ -184,22 +182,35 @@
   function loadCup() {
     if (planB) return;
     if (!cup || !API || !window.fetch) { usePlanB(); return; }
-    fetch(API + '?country=' + encodeURIComponent(COUNTRY), { cache: 'no-store' })
+    // SG campaign API: GET with X- headers (CORS preflight allowed for www.owndays.com), no cookies.
+    // Response: { result: { phase, serverTime, startAt, endAt, ranking: [{ house, rank, percentage }], updatedAt }, status }
+    fetch(API, {
+      cache: 'no-store',
+      headers: {
+        'Accept': 'application/json',
+        'X-Api-Client': 'desktop',
+        'X-Client-Org': 'owndays',
+        'X-Country-Code': COUNTRY
+      }
+    })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
       })
       .then(function (json) {
-        var data = (json && json.data) || {};
-        if (!Array.isArray(data.rankings) || !data.rankings.length) throw new Error('no rankings');
-        renderCup(data.rankings);
+        var result = (json && json.result) || {};
+        var ranking = Array.isArray(result.ranking) ? result.ranking : [];
+        if (!ranking.length) throw new Error('no ranking');
+        renderCup(ranking.map(function (r) {
+          return { id: String(r.house || '').toLowerCase(), percentage: r.percentage };
+        }));
         if (!cupLoaded) {
           cupLoaded = true;
           cup.setAttribute('data-state', 'ready');
           cup.removeAttribute('aria-busy');
         }
         renderCountdown();
-        scheduleCup(json.meta && json.meta.refreshIntervalSeconds);
+        scheduleCup(60);
       })
       .catch(function (err) {
         console.warn('[hp26] House Cup load failed:', err.message);
