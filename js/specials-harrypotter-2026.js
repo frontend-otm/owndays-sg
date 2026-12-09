@@ -201,13 +201,16 @@
     if (heroBg) {
       root.classList.add('hp26-ready');
       gsap.set(heroBg, { opacity: 0 });
-      dissolve(heroBg, heroBg.querySelector('img'), 0);
+      dissolve(heroBg, heroBg.querySelector('img'), 0, 0.04);
     }
     window.addEventListener('load', function () { ST.refresh(); });
   }
 
   // ---------- Hero: WebGL dissolve (JP hero shader: dark patches lift by noise + focus pull 4px → 0) ----------
-  function dissolve(wrap, img, delay) {
+  // zoom: how far the image grows into place (hero 0.04). Images with a baked gold ring use 0
+  // so the ring and the clipped edge never move or get cut while it plays.
+  function dissolve(wrap, img, delay, zoom) {
+    zoom = zoom || 0;
     var heroFade = function () {
       gsap.fromTo(wrap, { opacity: 0 }, { opacity: 1, duration: 1.7, ease: 'power1.out', delay: delay });
     };
@@ -240,12 +243,12 @@
       var fs = [
         'precision mediump float;',
         'uniform sampler2D uTexture;uniform sampler2D uNoiseMap;uniform vec2 uTexel;',
-        'uniform float uIntroProgress;uniform float uOpacity;uniform float uBlur;',
+        'uniform float uIntroProgress;uniform float uOpacity;uniform float uBlur;uniform float uZoom;',
         'varying vec2 vUv;',
         'vec4 tp(vec2 p,float w){vec4 c=texture2D(uTexture,p);return vec4(c.rgb*c.a,c.a)*w;}',
         'vec4 tex(vec2 p){vec2 o=uTexel*uBlur;vec4 s=tp(p,4.)+tp(p+vec2(o.x,0.),2.)+tp(p-vec2(o.x,0.),2.)+tp(p+vec2(0.,o.y),2.)+tp(p-vec2(0.,o.y),2.)+tp(p+o,1.)+tp(p-o,1.)+tp(p+vec2(o.x,-o.y),1.)+tp(p+vec2(-o.x,o.y),1.);return vec4(s.rgb/max(s.a,1e-4),s.a/16.);}',
         'void main(){',
-        '  float zoom = 0.96 + 0.04 * uIntroProgress;',
+        '  float zoom = 1.0 - uZoom * (1.0 - uIntroProgress);',
         '  vec2 uv = (vUv - .5) / zoom + .5;',
         '  vec4 image = tex(uv);',
         '  float inside = step(0., uv.x) * step(uv.x, 1.) * step(0., uv.y) * step(uv.y, 1.);',
@@ -286,6 +289,7 @@
       gl.uniform1i(gl.getUniformLocation(pg, 'uTexture'), 0);
       gl.uniform1i(gl.getUniformLocation(pg, 'uNoiseMap'), 1);
       gl.uniform2f(gl.getUniformLocation(pg, 'uTexel'), 1 / canvas.width, 1 / canvas.height);
+      gl.uniform1f(gl.getUniformLocation(pg, 'uZoom'), zoom);
       var uIntro = gl.getUniformLocation(pg, 'uIntroProgress'), uOp = gl.getUniformLocation(pg, 'uOpacity'), uBlur = gl.getUniformLocation(pg, 'uBlur');
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.enable(gl.BLEND);
