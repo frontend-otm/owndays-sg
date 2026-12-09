@@ -230,7 +230,10 @@
       Promise.all([
         createImageBitmap(img, sx, sy, sw, sh, { resizeWidth: tw, resizeHeight: Math.max(1, Math.round(tw * sh / sw)), resizeQuality: 'high', premultiplyAlpha: 'none' }),
         fetch(noiseUrl, { mode: 'cors' }).then(function (res) { return res.blob(); }).then(function (b) { return createImageBitmap(b); })
-      ]).then(function (bmps) { play(bmps[0], bmps[1], r, dpr); }, function (e) { console.warn('[hp26] dissolve fallback:', e); heroFade(); });
+      ]).then(function (bmps) {
+        // any WebGL failure (e.g. an image served without CORS) → plain fade, never leave the image hidden
+        try { play(bmps[0], bmps[1], r, dpr); } catch (e) { console.warn('[hp26] dissolve fallback:', e); heroFade(); }
+      }, function (e) { console.warn('[hp26] dissolve fallback:', e); heroFade(); });
     };
 
     function play(bmp, noise, rect, dpr) {
