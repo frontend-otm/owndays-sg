@@ -361,15 +361,8 @@ main.l-content:has(.l-hp26) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 109px 0 0 109px;
-}
-
-.l-hp26 .hp26-house__kv-photo .hp26-gold-ring {
-  position: absolute;
-  inset: 4px 0 4px 4px;
-  padding: 1px 0 1px 1px;
-  border-radius: 105px 0 0 105px;
-  pointer-events: none;
+  /* gold ring is baked into the image; a full half-pill on the left follows its curve */
+  border-radius: 999px 0 0 999px;
 }
 
 @media (min-width: 768px) {
@@ -411,16 +404,6 @@ main.l-content:has(.l-hp26) {
     height: auto;
     aspect-ratio: 940 / 574.44;
     flex-shrink: 0;
-  }
-
-  .l-hp26 .hp26-house__kv-photo img {
-    border-radius: 999px 0 0 999px;
-  }
-
-  .l-hp26 .hp26-house__kv-photo .hp26-gold-ring {
-    inset: 9px 0 9px 10px;
-    padding: 2px 0 2px 2px;
-    border-radius: 999px 0 0 999px;
   }
 }
 
