@@ -272,9 +272,36 @@ main.l-content:has(.l-hp26) {
   }
 }
 
+/* 1024-1279: Figma spacing (crest 70, 30px side padding) needs ~1100px; tighten so 4 houses fit */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .l-hp26 .hp26-nav-item {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .l-hp26 .hp26-nav-link {
+    justify-content: center;
+    gap: 10px;
+    padding: 0 12px;
+  }
+  .l-hp26 .hp26-nav-crest {
+    width: 56px;
+    height: 70px;
+  }
+  .l-hp26 .hp26-nav-chevron {
+    margin-left: 4px;
+  }
+}
+
 @media (min-width: 1280px) {
   .l-hp26 .hp26-nav-name {
     font-size: 22px;
+  }
+}
+
+/* 1280-1439: 22px names + Figma padding is ~1270px wide; trim side padding until the 1440 frame */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .l-hp26 .hp26-nav-link {
+    padding: 0 20px;
   }
 }
 
