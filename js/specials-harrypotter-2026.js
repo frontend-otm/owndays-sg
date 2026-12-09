@@ -13,20 +13,39 @@
   }
 
   // ---------- Smooth anchor scroll (CMS header is fixed after scrolling) ----------
-  function headerOffset() {
-    var header = document.querySelector('.l-header');
-    return header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+  // SG CMS header: .l-header (Blade) or #header (Next.js); fixed after scrolling
+  function siteHeader() { return document.querySelector('.l-header, #header'); }
+  var stickyNav = root.querySelector('[data-hp26-sticky-nav]');
+  function headerOffset(target) {
+    var header = siteHeader();
+    var h = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+    // target inside the house group -> the sticky house nav also covers it
+    if (target && stickyNav && target !== stickyNav && stickyNav.parentElement.contains(target)) h += stickyNav.offsetHeight;
+    return h;
   }
   function targetTop(target) {
-    return Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - headerOffset());
+    return Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - headerOffset(target));
   }
+  // Sticky house nav sits right under the site header (its height changes when it turns fixed)
+  (function () {
+    var last = -1, ticking = false;
+    function sync() {
+      ticking = false;
+      var header = siteHeader();
+      var h = header ? Math.max(0, Math.round(header.getBoundingClientRect().bottom)) : 0;
+      if (h !== last) { last = h; root.style.setProperty('--hp26-hh', h + 'px'); }
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  })();
   function scrollToTarget(target, smooth, noFocus) {
     var behavior = smooth && !reduceMotion ? 'smooth' : 'auto';
     window.scrollTo({ top: targetTop(target), behavior: behavior });
     // correct once scrolling stops (lazy images / header changing state)
     var settle = function () {
       window.removeEventListener('scrollend', settle);
-      if (Math.abs(target.getBoundingClientRect().top - headerOffset()) > 2) {
+      if (Math.abs(target.getBoundingClientRect().top - headerOffset(target)) > 2) {
         window.scrollTo({ top: targetTop(target), behavior: behavior });
       }
     };
@@ -41,6 +60,8 @@
       var target = document.getElementById(link.getAttribute('href').slice(1));
       if (!target) return;
       e.preventDefault();
+      // the nav is already pinned when stuck: jump to the start of the house group instead
+      if (target === stickyNav) target = stickyNav.parentElement;
       scrollToTarget(target, true);
       history.replaceState(null, '', link.getAttribute('href'));
     });
@@ -51,6 +72,34 @@
       window.addEventListener('load', function () { scrollToTarget(initial, false, true); });
     }
   }
+
+  // ---------- Floating menu + TOP button: shown after the hero, floating hidden at the page end ----------
+  (function () {
+    var floating = root.querySelector('[data-hp26-floating]');
+    var topBtn = root.querySelector('[data-hp26-top]');
+    var hero = root.querySelector('section');
+    if (topBtn) {
+      topBtn.hidden = false;
+      topBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    }
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var pastHero = hero ? hero.getBoundingClientRect().bottom < 0 : window.pageYOffset > 300;
+      if (floating) {
+        var atEnd = root.getBoundingClientRect().bottom - floating.offsetHeight < window.innerHeight;
+        var show = pastHero && !atEnd;
+        floating.classList.toggle('is-visible', show);
+        if (show) floating.removeAttribute('inert'); else floating.setAttribute('inert', '');
+      }
+      if (topBtn) topBtn.classList.toggle('is-visible', window.pageYOffset > 300);
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
 
   // ---------- Model tabs (one tablist per house): fade + slide, height eases ----------
   root.querySelectorAll('[role="tablist"]').forEach(function (list) {

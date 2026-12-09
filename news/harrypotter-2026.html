@@ -322,8 +322,14 @@
         </div>
       </section>
 
-      <!-- HOUSE NAV -->
-      <nav class="bg-[#050721]" aria-label="Hogwarts houses">
+      <!-- HOUSE NAV (sticky under the site header while the 4 houses are on screen) -->
+      <div class="relative">
+      <nav
+        id="hp26-lineup"
+        class="hp26-sticky-nav bg-[#050721]"
+        aria-label="Hogwarts houses"
+        data-hp26-sticky-nav
+      >
         <ul
           class="m-[0px] p-[0px] list-none mx-auto flex justify-center max-w-[390px] md:max-w-[600px] lg:max-w-[1200px] px-[20px] md:px-[40px] pt-[2px] pb-[18px] md:pt-[20px] lg:py-[25px] gap-[10px] lg:gap-[0px]"
         >
@@ -331,7 +337,7 @@
             <a
               class="hp26-nav-link"
               href="#gryffindor"
-              data-gtm-label="news_harrypotter_click_anchor_gryffindor"
+              data-gtm-label="news_harrypotter_click_gryffindor_menu"
             >
               <span class="hp26-crest hp26-nav-crest" aria-hidden="true">
                 <img src="https://storage.owndays.com/images/specials/products/harry-potter/sg/gryffindor-crest-artwork.svg" alt="" />
@@ -351,7 +357,7 @@
             <a
               class="hp26-nav-link"
               href="#slytherin"
-              data-gtm-label="news_harrypotter_click_anchor_slytherin"
+              data-gtm-label="news_harrypotter_click_slytherin_menu"
             >
               <span class="hp26-crest hp26-nav-crest" aria-hidden="true">
                 <img src="https://storage.owndays.com/images/specials/products/harry-potter/sg/slytherin-crest-artwork.svg" alt="" />
@@ -371,7 +377,7 @@
             <a
               class="hp26-nav-link"
               href="#ravenclaw"
-              data-gtm-label="news_harrypotter_click_anchor_ravenclaw"
+              data-gtm-label="news_harrypotter_click_ravenclaw_menu"
             >
               <span class="hp26-crest hp26-nav-crest" aria-hidden="true">
                 <img src="https://storage.owndays.com/images/specials/products/harry-potter/sg/ravenclaw-crest-artwork.svg" alt="" />
@@ -391,7 +397,7 @@
             <a
               class="hp26-nav-link"
               href="#hufflepuff"
-              data-gtm-label="news_harrypotter_click_anchor_hufflepuff"
+              data-gtm-label="news_harrypotter_click_hufflepuff_menu"
             >
               <span class="hp26-crest hp26-nav-crest" aria-hidden="true">
                 <img src="https://storage.owndays.com/images/specials/products/harry-potter/sg/hufflepuff-crest-artwork.svg" alt="" />
@@ -457,6 +463,7 @@
             id="hp26-tab-hp1008m"
             aria-controls="hp26-panel-hp1008m"
             aria-selected="true"
+            data-gtm-label="news_harrypotter_click_gryffindor_hogwarts_menu"
             data-hp26-tab
           >
             <span class="hp26-tab__img"
@@ -475,6 +482,7 @@
             aria-controls="hp26-panel-hp2010m"
             aria-selected="false"
             tabindex="-1"
+            data-gtm-label="news_harrypotter_click_gryffindor_quidditch_menu"
             data-hp26-tab
           >
             <span class="hp26-tab__img"
@@ -493,6 +501,7 @@
             aria-controls="hp26-panel-hp1012q"
             aria-selected="false"
             tabindex="-1"
+            data-gtm-label="news_harrypotter_click_gryffindor_dark-arts_menu"
             data-hp26-tab
           >
             <span class="hp26-tab__img"
@@ -831,7 +840,7 @@
         <a
           class="hp26-btn hp26-stores-btn"
           href="https://www.owndays.com/stores/sg"
-          data-gtm-label="news_harrypotter_click_stores_gryffindor"
+          data-gtm-label="news_harrypotter_click_shops_gryffindor"
         >
           <span class="hp26-gold-ring" aria-hidden="true"></span>
           Find the Nearest Stores
@@ -885,6 +894,7 @@
             id="hp26-tab-hp2008m"
             aria-controls="hp26-panel-hp2008m"
             aria-selected="true"
+            data-gtm-label="news_harrypotter_click_slytherin_hogwarts_menu"
             data-hp26-tab
           >
             <span class="hp26-tab__img"
@@ -903,6 +913,7 @@
             aria-controls="hp26-panel-hp1010m"
             aria-selected="false"
             tabindex="-1"
+            data-gtm-label="news_harrypotter_click_slytherin_quidditch_menu"
             data-hp26-tab
           >
             <span class="hp26-tab__img"
@@ -921,6 +932,7 @@
             aria-controls="hp26-panel-hp1013q"
             aria-selected="false"
             tabindex="-1"
+            data-gtm-label="news_harrypotter_click_slytherin_dark-arts_menu"
             data-hp26-tab
           >
             <span class="hp26-tab__img"
@@ -1256,7 +1268,7 @@
         <a
           class="hp26-btn hp26-stores-btn"
           href="https://www.owndays.com/stores/sg"
-          data-gtm-label="news_harrypotter_click_stores_slytherin"
+          data-gtm-label="news_harrypotter_click_shops_slytherin"
         >
           <span class="hp26-gold-ring" aria-hidden="true"></span>
           Find the Nearest Stores
@@ -1310,6 +1322,7 @@
             id="hp26-tab-hp2009m"
             aria-controls="hp26-panel-hp2009m"
             aria-selected="true"
+            data-gtm-label="news_harrypotter_click_ravenclaw_hogwarts_menu"
             data-hp26-tab
           >
             <span class="hp26-tab__img"
@@ -1328,6 +1341,7 @@
             aria-controls="hp26-panel-hp1011m"
             aria-selected="false"
             tabindex="-1"
+            data-gtm-label="news_harrypotter_click_ravenclaw_quidditch_menu"
             data-hp26-tab
           >
             <span class="hp26-tab__img"
@@ -1346,6 +1360,7 @@
             aria-controls="hp26-panel-hp2012q"
             aria-selected="false"
             tabindex="-1"
+            data-gtm-label="news_harrypotter_click_ravenclaw_dark-arts_menu"
             data-hp26-tab
           >
             <span class="hp26-tab__img"
@@ -1686,7 +1701,7 @@
         <a
           class="hp26-btn hp26-stores-btn"
           href="https://www.owndays.com/stores/sg"
-          data-gtm-label="news_harrypotter_click_stores_ravenclaw"
+          data-gtm-label="news_harrypotter_click_shops_ravenclaw"
         >
           <span class="hp26-gold-ring" aria-hidden="true"></span>
           Find the Nearest Stores
@@ -1740,6 +1755,7 @@
             id="hp26-tab-hp1009m"
             aria-controls="hp26-panel-hp1009m"
             aria-selected="true"
+            data-gtm-label="news_harrypotter_click_hufflepuff_hogwarts_menu"
             data-hp26-tab
           >
             <span class="hp26-tab__img"
@@ -1758,6 +1774,7 @@
             aria-controls="hp26-panel-hp2011m"
             aria-selected="false"
             tabindex="-1"
+            data-gtm-label="news_harrypotter_click_hufflepuff_quidditch_menu"
             data-hp26-tab
           >
             <span class="hp26-tab__img"
@@ -1776,6 +1793,7 @@
             aria-controls="hp26-panel-hp1014q"
             aria-selected="false"
             tabindex="-1"
+            data-gtm-label="news_harrypotter_click_hufflepuff_dark-arts_menu"
             data-hp26-tab
           >
             <span class="hp26-tab__img"
@@ -2113,12 +2131,15 @@
         <a
           class="hp26-btn hp26-stores-btn"
           href="https://www.owndays.com/stores/sg"
-          data-gtm-label="news_harrypotter_click_stores_hufflepuff"
+          data-gtm-label="news_harrypotter_click_shops_hufflepuff"
         >
           <span class="hp26-gold-ring" aria-hidden="true"></span>
           Find the Nearest Stores
         </a>
       </section>
+
+      </div>
+      <!-- /HOUSE NAV group -->
 
       <!-- ORIGINAL GOODS -->
       <section
@@ -2170,7 +2191,7 @@
           <a
             class="hp26-btn hp26-stores-btn !mt-[0px]"
             href="https://www.owndays.com/stores/sg"
-            data-gtm-label="news_harrypotter_click_stores"
+            data-gtm-label="news_harrypotter_click_shops"
             data-hp26-anim="up"
           >
             <span class="hp26-gold-ring" aria-hidden="true"></span>
@@ -2225,21 +2246,44 @@
           >
             <span class="hp26-gold-text inline-block">SHARE</span>
           </p>
-          <a
-            class="mt-[41px] md:mt-[55px] block w-[36px] md:w-[48px] aspect-square text-[#fff] hover:text-[#fff] lg:hover:opacity-70 [&>svg]:block [&>svg]:w-full [&>svg]:h-full"
-            href="https://www.facebook.com/sharer/sharer.php?u=https://www.owndays.com/sg/en/news/harrypotter"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Share on Facebook"
-            data-gtm-label="news_harrypotter_click_share_facebook"
-          >
-            <svg fill="none" viewBox="0 0 32 32" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M31.5 15.999c0-8.562-6.938-15.5-15.5-15.5C7.437.499.5 7.437.5 15.999c0 7.736 5.668 14.149 13.078 15.312V20.48H9.641v-4.481h3.937v-3.415c0-3.884 2.313-6.03 5.855-6.03 1.696 0 3.47.303 3.47.303v3.812h-1.955c-1.925 0-2.526 1.195-2.526 2.42V16h4.299l-.688 4.48h-3.611v10.832C25.832 30.148 31.5 23.735 31.5 16Z"
-              />
-            </svg>
-          </a>
+          <ul class="m-[0px] p-[0px] list-none mt-[41px] md:mt-[55px] flex items-center gap-[30px] md:gap-[40px]">
+            <li>
+              <a
+                class="block w-[36px] md:w-[48px] aspect-square text-[#fff] hover:text-[#fff] lg:hover:opacity-70 [&>svg]:block [&>svg]:w-full [&>svg]:h-full"
+                href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.owndays.com%2Fsg%2Fen%2Fnews%2Fharrypotter"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Share on Facebook"
+                data-gtm-label="news_harrypotter_click_share_facebook"
+              >
+                <svg fill="none" viewBox="0 0 48 48" aria-hidden="true"><path d="M48 24.1467C48 10.8108 37.2548 0 24 0C10.7452 0 0 10.8108 0 24.1467C0 36.1988 8.77641 46.1885 20.25 48V31.1266H14.1562V24.1467H20.25V18.8269C20.25 12.7751 23.8331 9.43229 29.3152 9.43229C31.9411 9.43229 34.6875 9.90391 34.6875 9.90391V15.8463H31.6613C28.68 15.8463 27.75 17.7077 27.75 19.6173V24.1467H34.4062L33.3422 31.1266H27.75V48C39.2236 46.1885 48 36.1993 48 24.1467Z" fill="currentColor"/></svg>
+              </a>
+            </li>
+            <li>
+              <a
+                class="block w-[28.5px] md:w-[38px] aspect-square text-[#fff] hover:text-[#fff] lg:hover:opacity-70 [&>svg]:block [&>svg]:w-full [&>svg]:h-full"
+                href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.owndays.com%2Fsg%2Fen%2Fnews%2Fharrypotter"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Share on X"
+                data-gtm-label="news_harrypotter_click_share_x"
+              >
+                <svg fill="none" viewBox="0 0 38 38" aria-hidden="true"><path d="M22.6151 16.0903L36.7615 0H33.4093L21.1261 13.9712L11.3154 0H0L14.8355 21.1267L0 38H3.35255L16.3242 23.2461L26.6849 38H38.0003L22.6147 16.0903H22.6157H22.6151ZM18.0234 21.3126L16.5202 19.209L4.56032 2.46925H9.70931L19.3613 15.9787L20.8645 18.0824L33.4109 35.6426H28.2619L18.0237 21.3132V21.3123L18.0234 21.3126Z" fill="currentColor"/></svg>
+              </a>
+            </li>
+            <li>
+              <a
+                class="block w-[36px] md:w-[48px] aspect-square text-[#fff] hover:text-[#fff] lg:hover:opacity-70 [&>svg]:block [&>svg]:w-full [&>svg]:h-full"
+                href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.owndays.com%2Fsg%2Fen%2Fnews%2Fharrypotter"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Share on LINE"
+                data-gtm-label="news_harrypotter_click_share_line"
+              >
+                <svg fill="none" viewBox="0 0 48 48" aria-hidden="true"><path d="M37.179 0H10.821C4.84473 0 0 4.84473 0 10.821V37.179C0 43.1553 4.84473 48 10.821 48H37.179C43.1553 48 48 43.1553 48 37.179V10.821C48 4.84473 43.1553 0 37.179 0Z" fill="currentColor"/><g><path d="M39.999 21.738C39.999 14.577 32.82 8.751 23.9955 8.751C15.171 8.751 7.992 14.577 7.992 21.738C7.992 28.158 13.686 33.534 21.3765 34.551C21.897 34.6635 22.6065 34.8945 22.7865 35.34C22.9485 35.745 22.8915 36.378 22.839 36.7875C22.839 36.7875 22.6515 37.917 22.611 38.157C22.5405 38.562 22.29 39.7395 23.997 39.0195C25.7055 38.2995 33.213 33.5925 36.57 29.7285C38.889 27.1845 40.0005 24.6045 40.0005 21.738H39.999Z" fill="#0B1537"/><g><path d="M34.674 25.8734H30.1785C30.009 25.8734 29.8725 25.7369 29.8725 25.5674V25.5629V18.5909V18.5834C29.8725 18.4139 30.009 18.2774 30.1785 18.2774H34.674C34.842 18.2774 34.98 18.4154 34.98 18.5834V19.7189C34.98 19.8884 34.8435 20.0249 34.674 20.0249H31.6185V21.2039H34.674C34.842 21.2039 34.98 21.3419 34.98 21.5099V22.6454C34.98 22.8149 34.8435 22.9514 34.674 22.9514H31.6185V24.1304H34.674C34.842 24.1304 34.98 24.2684 34.98 24.4364V25.5719C34.98 25.7414 34.8435 25.8779 34.674 25.8779V25.8734Z" fill="currentColor"/><path d="M18.0435 25.8732C18.2115 25.8732 18.3495 25.7367 18.3495 25.5672V24.4317C18.3495 24.2637 18.2115 24.1257 18.0435 24.1257H14.988V18.5817C14.988 18.4137 14.85 18.2757 14.682 18.2757H13.5465C13.377 18.2757 13.2405 18.4122 13.2405 18.5817V25.5612V25.5672C13.2405 25.7367 13.377 25.8732 13.5465 25.8732H18.042H18.0435Z" fill="currentColor"/><path d="M20.7495 18.2774H19.6155C19.4465 18.2774 19.3095 18.4144 19.3095 18.5834V25.5674C19.3095 25.7364 19.4465 25.8734 19.6155 25.8734H20.7495C20.9185 25.8734 21.0555 25.7364 21.0555 25.5674V18.5834C21.0555 18.4144 20.9185 18.2774 20.7495 18.2774Z" fill="currentColor"/><path d="M28.476 18.2774H27.3405C27.171 18.2774 27.0345 18.4139 27.0345 18.5834V22.7309L23.8395 18.4154C23.832 18.4049 23.823 18.3944 23.8155 18.3839C23.8155 18.3839 23.8155 18.3839 23.814 18.3824C23.808 18.3764 23.802 18.3689 23.796 18.3629C23.7945 18.3614 23.7915 18.3599 23.79 18.3584C23.784 18.3539 23.7795 18.3494 23.7735 18.3449C23.7705 18.3434 23.7675 18.3404 23.7645 18.3389C23.76 18.3344 23.754 18.3314 23.748 18.3284C23.745 18.3269 23.742 18.3239 23.739 18.3224C23.733 18.3194 23.7285 18.3164 23.7225 18.3134C23.7195 18.3119 23.7165 18.3104 23.7135 18.3089C23.7075 18.3059 23.7015 18.3029 23.6955 18.3014C23.6925 18.3014 23.6895 18.2984 23.685 18.2984C23.679 18.2969 23.673 18.2939 23.667 18.2924C23.664 18.2924 23.6595 18.2909 23.6565 18.2894C23.6505 18.2894 23.6445 18.2864 23.6385 18.2849C23.634 18.2849 23.6295 18.2849 23.625 18.2834C23.619 18.2834 23.6145 18.2819 23.6085 18.2819C23.6025 18.2819 23.598 18.2819 23.592 18.2819C23.589 18.2819 23.5845 18.2819 23.5815 18.2819H22.4535C22.2855 18.2819 22.1475 18.4184 22.1475 18.5879V25.5719C22.1475 25.7399 22.284 25.8779 22.4535 25.8779H23.589C23.7585 25.8779 23.895 25.7414 23.895 25.5719V21.4244L27.0945 25.7459C27.117 25.7774 27.144 25.8029 27.174 25.8224C27.174 25.8224 27.177 25.8239 27.177 25.8254C27.183 25.8299 27.189 25.8329 27.1965 25.8374C27.1995 25.8389 27.2025 25.8404 27.2055 25.8419C27.21 25.8449 27.216 25.8464 27.2205 25.8494C27.225 25.8524 27.231 25.8539 27.2355 25.8554C27.2385 25.8554 27.2415 25.8584 27.2445 25.8584C27.252 25.8614 27.258 25.8629 27.2655 25.8644C27.2655 25.8644 27.2685 25.8644 27.27 25.8644C27.2955 25.8704 27.3225 25.8749 27.3495 25.8749H28.4775C28.6455 25.8749 28.7835 25.7384 28.7835 25.5689V18.5849C28.7835 18.4169 28.647 18.2789 28.4775 18.2789L28.476 18.2774Z" fill="currentColor"/></g></g></svg>
+              </a>
+            </li>
+          </ul>
           <div
             class="mt-[50px] md:mt-[82px] flex flex-col items-center gap-[21px] md:flex-row md:gap-[10px]"
           >
@@ -2261,6 +2305,61 @@
           </div>
         </div>
       </section>
+
+      <!-- FLOATING MENU (Figma 937:8698 PC / 937:11466 SP): shown after the hero, hidden at the end -->
+      <nav
+        class="hp26-floating"
+        aria-label="Quick links"
+        data-hp26-floating
+        inert
+      >
+        <ul class="hp26-floating__list">
+          <li>
+            <a
+              class="hp26-floating__btn"
+              href="#hp26-lineup"
+              data-gtm-label="news_harrypotter_click_lineup_fcta"
+            >
+              <span class="hp26-gold-ring" aria-hidden="true"></span>
+              See Lineup
+            </a>
+          </li>
+          <li>
+            <a
+              class="hp26-floating__btn"
+              href="https://www.owndays.com/stores/sg"
+              target="_blank"
+              rel="noopener"
+              data-gtm-label="news_harrypotter_click_shops_fcta"
+            >
+              <span class="hp26-gold-ring" aria-hidden="true"></span>
+              Find the Nearest Stores
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- TOP button (same look as the JP page; SG has no site-wide one) -->
+      <button
+        type="button"
+        class="hp26-top-btn"
+        aria-label="Back to top"
+        data-hp26-top
+        data-gtm-label="news_harrypotter_click_top"
+        hidden
+      >
+        <svg viewBox="0 0 76 76" fill="none" aria-hidden="true">
+          <circle cx="38" cy="38" r="38" fill="#050721" />
+          <circle cx="38" cy="38" r="35.06" stroke-width=".452" stroke="url(#hp26-top-g)" />
+          <path d="M31.86 29.47 38.36 22.72l6.49 6.75" stroke="#fff" />
+          <defs>
+            <linearGradient id="hp26-top-g" x1="2.71" y1="38" x2="73.29" y2="38" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#E7C070" /><stop offset=".135" stop-color="#B3812A" /><stop offset=".279" stop-color="#D99E38" /><stop offset=".409" stop-color="#E7C470" /><stop offset=".567" stop-color="#F7E486" /><stop offset=".721" stop-color="#B3812A" /><stop offset=".851" stop-color="#F7E486" /><stop offset="1" stop-color="#D09D43" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="hp26-hb">TOP</span>
+      </button>
     </div>
   </body>
 </html>
