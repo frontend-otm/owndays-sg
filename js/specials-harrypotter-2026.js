@@ -6,19 +6,85 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---------- Model tabs (one tablist per house) ----------
+  var EASE = 'cubic-bezier(.4, 0, .2, 1)';
+  function animate(el, frames, ms) {
+    if (reduceMotion || !el.animate) return Promise.resolve();
+    return el.animate(frames, { duration: ms, easing: EASE }).finished.catch(function () {});
+  }
+
+  // ---------- Smooth anchor scroll (CMS header is fixed after scrolling) ----------
+  function headerOffset() {
+    var header = document.querySelector('.l-header');
+    return header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+  }
+  function targetTop(target) {
+    return Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - headerOffset());
+  }
+  function scrollToTarget(target, smooth, noFocus) {
+    var behavior = smooth && !reduceMotion ? 'smooth' : 'auto';
+    window.scrollTo({ top: targetTop(target), behavior: behavior });
+    // correct once scrolling stops (lazy images / header changing state)
+    var settle = function () {
+      window.removeEventListener('scrollend', settle);
+      if (Math.abs(target.getBoundingClientRect().top - headerOffset()) > 2) {
+        window.scrollTo({ top: targetTop(target), behavior: behavior });
+      }
+    };
+    if ('onscrollend' in window) window.addEventListener('scrollend', settle);
+    else setTimeout(settle, 1000);
+    if (noFocus) return;
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  }
+  root.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var target = document.getElementById(link.getAttribute('href').slice(1));
+      if (!target) return;
+      e.preventDefault();
+      scrollToTarget(target, true);
+      history.replaceState(null, '', link.getAttribute('href'));
+    });
+  });
+  if (location.hash) {
+    var initial = document.getElementById(location.hash.slice(1));
+    if (initial && root.contains(initial)) {
+      window.addEventListener('load', function () { scrollToTarget(initial, false, true); });
+    }
+  }
+
+  // ---------- Model tabs (one tablist per house): fade + slide, height eases ----------
   root.querySelectorAll('[role="tablist"]').forEach(function (list) {
     var tabs = Array.prototype.slice.call(list.querySelectorAll('[data-hp26-tab]'));
+    var token = 0;
+    function panelOf(t) { return document.getElementById(t.getAttribute('aria-controls')); }
     function select(tab, focus) {
+      var current = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0];
+      if (focus) tab.focus();
+      if (current === tab) return;
+      // bring the tab bar up under the header first, then show the new panel
+      if (Math.abs(list.getBoundingClientRect().top - headerOffset()) > 2) scrollToTarget(list, true, true);
       tabs.forEach(function (t) {
         var on = t === tab;
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
-        var panel = document.getElementById(t.getAttribute('aria-controls'));
-        if (panel) panel.hidden = !on;
       });
-      if (focus) tab.focus();
-      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      var from = panelOf(current), to = panelOf(tab), wrap = to.parentElement;
+      var my = ++token, h0 = wrap.offsetHeight;
+      animate(from, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-8px)' }], 180).then(function () {
+        if (my !== token) return;
+        tabs.forEach(function (t) { panelOf(t).hidden = t !== tab; });
+        // anything in the new panel still waiting for its scroll reveal: show it now
+        if (window.gsap) window.gsap.set(to.querySelectorAll('[data-hp26-anim], [data-hp26-anim] > *'), { clearProps: 'opacity,transform,filter' });
+        var h1 = wrap.offsetHeight;
+        wrap.style.overflow = 'hidden';
+        Promise.all([
+          animate(wrap, [{ height: h0 + 'px' }, { height: h1 + 'px' }], 360),
+          animate(to, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }], 360)
+        ]).then(function () {
+          if (my === token) wrap.style.overflow = '';
+          if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+        });
+      });
     }
     tabs.forEach(function (tab, i) {
       tab.addEventListener('click', function () { select(tab, false); });
@@ -33,19 +99,26 @@
     });
   });
 
-  // ---------- Gallery: thumb → main image ----------
+  // ---------- Gallery: decode the new image first, then crossfade ----------
   root.querySelectorAll('[data-hp26-gallery]').forEach(function (gallery) {
     var main = gallery.querySelector('[data-hp26-gallery-main]');
     var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('.hp26-gallery__thumb'));
+    var token = 0;
     thumbs.forEach(function (thumb) {
       thumb.addEventListener('click', function () {
         var src = thumb.querySelector('img').getAttribute('src');
         thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t === thumb ? 'true' : 'false'); });
-        if (main.getAttribute('src') !== src) {
+        if (main.getAttribute('src') === src) return;
+        var my = ++token, img = new Image();
+        img.src = src;
+        var ready = img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+        Promise.all([ready, animate(main, [{ opacity: 1 }, { opacity: 0 }], 150)]).then(function () {
+          if (my !== token) return;
           main.removeAttribute('width');
           main.removeAttribute('height');
           main.setAttribute('src', src);
-        }
+          animate(main, [{ opacity: 0 }, { opacity: 1 }], 300);
+        });
       });
     });
   });
@@ -61,14 +134,22 @@
     ST.config({ ignoreMobileResize: true });
     gsap.ticker.lagSmoothing(500, 33);
     var trig = function (el, start) { return { trigger: el, start: start || 'top 90%', once: true }; };
+    // column of an item within its row (PC 3 columns = 0,1,2 / SP stacked = 0) → left-to-right delay
+    var colIndex = function (el) {
+      var li = el.closest('li');
+      if (!li || !li.parentElement) return 0;
+      var sibs = Array.prototype.slice.call(li.parentElement.children);
+      return sibs.filter(function (x) { return x.offsetTop === li.offsetTop; }).indexOf(li);
+    };
     var kids = function (el) { return el.hasAttribute('data-hp26-stagger') || el.getAttribute('data-hp26-anim') !== 'up' ? Array.prototype.slice.call(el.children) : [el]; };
 
     root.querySelectorAll('[data-hp26-anim]').forEach(function (el) {
       var type = el.getAttribute('data-hp26-anim');
       if (type === 'qp') {
         // prologue: opacity0 y20 blur4 → 2.6s expo.out, stagger .2
+        var qd = el.hasAttribute('data-hp26-delay') ? parseFloat(el.getAttribute('data-hp26-delay')) + colIndex(el) * 0.2 + 0.15 : 0.35;
         gsap.fromTo(kids(el), { opacity: 0, y: 20, filter: 'blur(4px)' }, {
-          opacity: 1, y: 0, filter: 'blur(0px)', duration: 2.6, ease: 'expo.out', stagger: 0.2, delay: 0.35,
+          opacity: 1, y: 0, filter: 'blur(0px)', duration: 2.6, ease: 'expo.out', stagger: 0.2, delay: qd,
           clearProps: 'opacity,filter,transform', scrollTrigger: trig(el, 'top 95%')
         });
       } else if (type === 'text') {
@@ -93,33 +174,60 @@
           opacity: 1, scale: 1, y: 0, x: 0, filter: 'blur(0px)', duration: 2.6, ease: 'expo.out',
           delay: 0.55 + col * 0.2, clearProps: 'opacity,filter,transform', scrollTrigger: trig(el, 'top 85%')
         });
+      } else if (type === 'stagger') {
+        gsap.fromTo(kids(el), { y: 54, opacity: 0 }, {
+          y: 0, opacity: 1, duration: 1.1, ease: 'power3.out', stagger: 0.12,
+          clearProps: 'opacity,transform', scrollTrigger: trig(el, 'top 86%')
+        });
+      } else if (type === 'img') {
+        // pouch image: fade only
+        gsap.fromTo(el, { opacity: 0 }, {
+          opacity: 1, duration: 1.2, ease: 'power2.out', clearProps: 'opacity', scrollTrigger: trig(el, 'top 85%')
+        });
+      } else if (type === 'dissolve') {
+        // series images + house photos: same WebGL dissolve as the hero, once, when the image reaches the screen
+        var img = el.querySelector('img');
+        if (!img) return;
+        var isSeries = el.hasAttribute('data-hp26-as');
+        gsap.set(el, { opacity: 0 });
+        ST.create({ trigger: el, start: 'top 250%', once: true, onEnter: function () { img.loading = 'eager'; } });
+        ST.create({
+          trigger: el, start: isSeries ? 'top 90%' : 'top 80%', once: true,
+          onEnter: function () { dissolve(el, img, isSeries ? colIndex(el) * 0.2 : 0.05); }
+        });
       }
     });
 
     if (heroBg) {
       root.classList.add('hp26-ready');
       gsap.set(heroBg, { opacity: 0 });
-      heroDissolve(heroBg, heroBg.querySelector('img'));
+      dissolve(heroBg, heroBg.querySelector('img'), 0);
     }
     window.addEventListener('load', function () { ST.refresh(); });
   }
 
   // ---------- Hero: WebGL dissolve (JP hero shader: dark patches lift by noise + focus pull 4px → 0) ----------
-  function heroFade() {
-    gsap.fromTo(heroBg, { opacity: 0 }, { opacity: 1, duration: 1.7, ease: 'power1.out' });
-  }
-
-  function heroDissolve(wrap, img) {
+  function dissolve(wrap, img, delay) {
+    var heroFade = function () {
+      gsap.fromTo(wrap, { opacity: 0 }, { opacity: 1, duration: 1.7, ease: 'power1.out', delay: delay });
+    };
     var noiseUrl = root.getAttribute('data-hp26-noise');
     var ready = function () {
       if (!window.fetch || !window.createImageBitmap) { heroFade(); return; }
       var r = img.getBoundingClientRect();
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var tw = Math.max(1, Math.min(img.naturalWidth, Math.ceil(r.width * dpr)));
+      // crop like object-fit: cover so the canvas matches what the <img> shows
+      var nw = img.naturalWidth, nh = img.naturalHeight, sx = 0, sy = 0, sw = nw, sh = nh;
+      if (getComputedStyle(img).objectFit === 'cover' && r.width && r.height) {
+        var k = Math.max(r.width / nw, r.height / nh);
+        sw = Math.min(nw, Math.round(r.width / k)); sh = Math.min(nh, Math.round(r.height / k));
+        sx = Math.round((nw - sw) / 2); sy = Math.round((nh - sh) / 2);
+      }
+      var tw = Math.max(1, Math.min(sw, Math.ceil(r.width * dpr)));
       Promise.all([
-        createImageBitmap(img, { resizeWidth: tw, resizeHeight: Math.max(1, Math.round(tw * img.naturalHeight / img.naturalWidth)), resizeQuality: 'high', premultiplyAlpha: 'none' }),
+        createImageBitmap(img, sx, sy, sw, sh, { resizeWidth: tw, resizeHeight: Math.max(1, Math.round(tw * sh / sw)), resizeQuality: 'high', premultiplyAlpha: 'none' }),
         fetch(noiseUrl, { mode: 'cors' }).then(function (res) { return res.blob(); }).then(function (b) { return createImageBitmap(b); })
-      ]).then(function (bmps) { play(bmps[0], bmps[1], r, dpr); }, function (e) { console.warn('[hp26] hero dissolve fallback:', e); heroFade(); });
+      ]).then(function (bmps) { play(bmps[0], bmps[1], r, dpr); }, function (e) { console.warn('[hp26] dissolve fallback:', e); heroFade(); });
     };
 
     function play(bmp, noise, rect, dpr) {
@@ -192,12 +300,13 @@
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       };
       draw();
-      canvas.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;';
-      wrap.style.position = 'relative';
+      // canvas sits exactly over the <img> and copies its rounded corners
+      canvas.style.cssText = 'position:absolute;pointer-events:none;left:' + img.offsetLeft + 'px;top:' + img.offsetTop + 'px;width:' + img.offsetWidth + 'px;height:' + img.offsetHeight + 'px;border-radius:' + getComputedStyle(img).borderRadius + ';';
+      if (getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative';
       wrap.appendChild(canvas);
       img.style.visibility = 'hidden';
       gsap.set(wrap, { opacity: 1 });
-      gsap.timeline({ onUpdate: draw, onComplete: function () {
+      gsap.timeline({ delay: delay, onUpdate: draw, onComplete: function () {
         // done → back to the sharp <img>
         canvas.remove();
         img.style.visibility = '';

@@ -245,11 +245,9 @@
           </div>
           <ul
             class="m-[0px] p-[0px] list-none mx-auto mt-[30px] md:mt-[50px] grid max-w-[330px] md:max-w-none grid-cols-1 md:grid-cols-3 gap-[30px] lg:gap-[50px]"
-            data-hp26-anim="up"
-            data-hp26-stagger
           >
             <li>
-              <div class="relative">
+              <div class="relative" data-hp26-anim="dissolve" data-hp26-as="series">
                 <img
                   class="block w-full h-auto aspect-[340/217.6]"
                   src="../images/series-houses.webp"
@@ -263,18 +261,20 @@
                   aria-hidden="true"
                 ></span>
               </div>
-              <h3
-                class="m-[0px] mt-[20px] md:mt-[25px] text-[18px] md:text-[20px] leading-[1.4] font-[500]"
-              >
-                Hogwarts Houses Series
-              </h3>
-              <p class="m-[0px] mt-[8px] text-[14px] leading-[1.8]">
-                A collection capturing the distinct spirits of the four houses
-                of Hogwarts School of Witchcraft and Wizardry.
-              </p>
+              <div data-hp26-anim="qp" data-hp26-delay="0.4">
+                <h3
+                  class="m-[0px] mt-[20px] md:mt-[25px] text-[18px] md:text-[20px] leading-[1.4] font-[500]"
+                >
+                  Hogwarts Houses Series
+                </h3>
+                <p class="m-[0px] mt-[8px] text-[14px] leading-[1.8]">
+                  A collection capturing the distinct spirits of the four houses
+                  of Hogwarts School of Witchcraft and Wizardry.
+                </p>
+              </div>
             </li>
             <li>
-              <div class="relative">
+              <div class="relative" data-hp26-anim="dissolve" data-hp26-as="series">
                 <img
                   class="block w-full h-auto aspect-[340/217.6]"
                   src="../images/series-quidditch.webp"
@@ -288,18 +288,20 @@
                   aria-hidden="true"
                 ></span>
               </div>
-              <h3
-                class="m-[0px] mt-[20px] md:mt-[25px] text-[18px] md:text-[20px] leading-[1.4] font-[500]"
-              >
-                Quidditch Series
-              </h3>
-              <p class="m-[0px] mt-[8px] text-[14px] leading-[1.8]">
-                A collection inspired by the high-flying magical sport of
-                Quidditch, incorporating each house's colors and symbols.
-              </p>
+              <div data-hp26-anim="qp" data-hp26-delay="0.4">
+                <h3
+                  class="m-[0px] mt-[20px] md:mt-[25px] text-[18px] md:text-[20px] leading-[1.4] font-[500]"
+                >
+                  Quidditch Series
+                </h3>
+                <p class="m-[0px] mt-[8px] text-[14px] leading-[1.8]">
+                  A collection inspired by the high-flying magical sport of
+                  Quidditch, incorporating each house's colors and symbols.
+                </p>
+              </div>
             </li>
             <li>
-              <div class="relative">
+              <div class="relative" data-hp26-anim="dissolve" data-hp26-as="series">
                 <img
                   class="block w-full h-auto aspect-[340/217.6]"
                   src="../images/series-darkarts.webp"
@@ -313,15 +315,17 @@
                   aria-hidden="true"
                 ></span>
               </div>
-              <h3
-                class="m-[0px] mt-[20px] md:mt-[25px] text-[18px] md:text-[20px] leading-[1.4] font-[500]"
-              >
-                The Dark Arts Series
-              </h3>
-              <p class="m-[0px] mt-[8px] text-[14px] leading-[1.8]">
-                A collection inspired by "The Dark Arts" that holds the key to
-                the story.
-              </p>
+              <div data-hp26-anim="qp" data-hp26-delay="0.4">
+                <h3
+                  class="m-[0px] mt-[20px] md:mt-[25px] text-[18px] md:text-[20px] leading-[1.4] font-[500]"
+                >
+                  The Dark Arts Series
+                </h3>
+                <p class="m-[0px] mt-[8px] text-[14px] leading-[1.8]">
+                  A collection inspired by "The Dark Arts" that holds the key to
+                  the story.
+                </p>
+              </div>
             </li>
           </ul>
         </div>
@@ -441,7 +445,7 @@
               Gryffindor
             </h2>
           </div>
-          <div class="hp26-house__kv-photo">
+          <div class="hp26-house__kv-photo" data-hp26-anim="dissolve">
             <img
               src="../images/gryffindor-hero.webp"
               width="1880"
@@ -509,6 +513,7 @@
           </button>
         </div>
 
+        <div class="hp26-panels">
         <!-- HP1008M-6A -->
         <div
           class="hp26-panel"
@@ -517,7 +522,7 @@
           aria-labelledby="hp26-tab-hp1008m"
           tabindex="0"
         >
-          <div class="hp26-panel__head">
+          <div class="hp26-panel__head" data-hp26-anim="up">
             <h3 class="hp26-hb hp26-panel__series">Hogwarts Houses</h3>
             <span class="hp26-panel__line" aria-hidden="true"></span>
             <p class="hp26-panel__desc">
@@ -529,7 +534,7 @@
               confidence and pride.
             </p>
           </div>
-          <ul class="hp26-points">
+          <ul class="hp26-points" data-hp26-anim="stagger" data-hp26-stagger>
             <li class="hp26-point">
               <img
                 src="../images/hp1008m-point-01.webp"
@@ -571,7 +576,7 @@
               </p>
             </li>
           </ul>
-          <div class="hp26-gallery" data-hp26-gallery>
+          <div class="hp26-gallery" data-hp26-anim="up" data-hp26-gallery>
             <div class="hp26-gallery__main">
               <img
                 src="../images/hp1008m-g-a.webp"
@@ -597,7 +602,7 @@
               </button>
             </div>
           </div>
-          <div class="hp26-buy">
+          <div class="hp26-buy" data-hp26-anim="up">
             <p class="hp26-hb hp26-buy__price">
               <span>HP1008M-6A</span><span>S$198</span>
             </p>
@@ -619,7 +624,7 @@
           tabindex="0"
           hidden
         >
-          <div class="hp26-panel__head">
+          <div class="hp26-panel__head" data-hp26-anim="up">
             <h3 class="hp26-hb hp26-panel__series">Quidditch</h3>
             <span class="hp26-panel__line" aria-hidden="true"></span>
             <p class="hp26-panel__desc">
@@ -630,7 +635,7 @@
               burning pride.
             </p>
           </div>
-          <ul class="hp26-points">
+          <ul class="hp26-points" data-hp26-anim="stagger" data-hp26-stagger>
             <li class="hp26-point">
               <img
                 src="../images/hp2010m-point-01.webp"
@@ -672,7 +677,7 @@
               </p>
             </li>
           </ul>
-          <div class="hp26-gallery" data-hp26-gallery>
+          <div class="hp26-gallery" data-hp26-anim="up" data-hp26-gallery>
             <div class="hp26-gallery__main">
               <img
                 src="../images/hp2010m-g-a.webp"
@@ -698,7 +703,7 @@
               </button>
             </div>
           </div>
-          <div class="hp26-buy">
+          <div class="hp26-buy" data-hp26-anim="up">
             <p class="hp26-hb hp26-buy__price">
               <span>HP2010M-6A</span><span>S$198</span>
             </p>
@@ -720,7 +725,7 @@
           tabindex="0"
           hidden
         >
-          <div class="hp26-panel__head">
+          <div class="hp26-panel__head" data-hp26-anim="up">
             <h3 class="hp26-hb hp26-panel__series">The Dark Arts</h3>
             <span class="hp26-panel__line" aria-hidden="true"></span>
             <p class="hp26-panel__desc">
@@ -730,7 +735,7 @@
               pair infused with courage and pride.
             </p>
           </div>
-          <ul class="hp26-points">
+          <ul class="hp26-points" data-hp26-anim="stagger" data-hp26-stagger>
             <li class="hp26-point">
               <img
                 src="../images/hp1012q-point-01.webp"
@@ -756,7 +761,7 @@
               </p>
             </li>
           </ul>
-          <div class="hp26-gallery" data-hp26-gallery>
+          <div class="hp26-gallery" data-hp26-anim="up" data-hp26-gallery>
             <div class="hp26-gallery__main">
               <img
                 src="../images/hp1012q-g-a.webp"
@@ -782,7 +787,7 @@
               </button>
             </div>
           </div>
-          <div class="hp26-buy">
+          <div class="hp26-buy" data-hp26-anim="up">
             <p class="hp26-hb hp26-buy__price">
               <span>HP1012Q-6A</span><span>S$198</span>
             </p>
@@ -795,10 +800,11 @@
           </div>
         </div>
 
+        </div>
         <!-- satchel multi-pouch -->
         <article class="hp26-pouch" data-hp26-anim="up">
           <div class="hp26-pouch__inner">
-            <div class="hp26-pouch__img">
+            <div class="hp26-pouch__img" data-hp26-anim="img">
               <img
                 src="../images/hp-case05.webp"
                 width="900"
@@ -867,7 +873,7 @@
               Slytherin
             </h2>
           </div>
-          <div class="hp26-house__kv-photo">
+          <div class="hp26-house__kv-photo" data-hp26-anim="dissolve">
             <img
               src="../images/slytherin-hero.webp"
               width="1880"
@@ -935,6 +941,7 @@
           </button>
         </div>
 
+        <div class="hp26-panels">
         <!-- HP2008M-6A -->
         <div
           class="hp26-panel"
@@ -943,7 +950,7 @@
           aria-labelledby="hp26-tab-hp2008m"
           tabindex="0"
         >
-          <div class="hp26-panel__head">
+          <div class="hp26-panel__head" data-hp26-anim="up">
             <h3 class="hp26-hb hp26-panel__series">Hogwarts Houses</h3>
             <span class="hp26-panel__line" aria-hidden="true"></span>
             <p class="hp26-panel__desc">
@@ -955,7 +962,7 @@
               on the left, this pair delivers a sleek, refined look.
             </p>
           </div>
-          <ul class="hp26-points">
+          <ul class="hp26-points" data-hp26-anim="stagger" data-hp26-stagger>
             <li class="hp26-point">
               <img
                 src="../images/hp2008m-point-01.webp"
@@ -997,7 +1004,7 @@
               </p>
             </li>
           </ul>
-          <div class="hp26-gallery" data-hp26-gallery>
+          <div class="hp26-gallery" data-hp26-anim="up" data-hp26-gallery>
             <div class="hp26-gallery__main">
               <img
                 src="../images/hp2008m-g-a.webp"
@@ -1023,7 +1030,7 @@
               </button>
             </div>
           </div>
-          <div class="hp26-buy">
+          <div class="hp26-buy" data-hp26-anim="up">
             <p class="hp26-hb hp26-buy__price">
               <span>HP2008M-6A</span><span>S$198</span>
             </p>
@@ -1045,7 +1052,7 @@
           tabindex="0"
           hidden
         >
-          <div class="hp26-panel__head">
+          <div class="hp26-panel__head" data-hp26-anim="up">
             <h3 class="hp26-hb hp26-panel__series">Quidditch</h3>
             <span class="hp26-panel__line" aria-hidden="true"></span>
             <p class="hp26-panel__desc">
@@ -1055,7 +1062,7 @@
               inside, this frame exudes quiet ambition.
             </p>
           </div>
-          <ul class="hp26-points">
+          <ul class="hp26-points" data-hp26-anim="stagger" data-hp26-stagger>
             <li class="hp26-point">
               <img
                 src="../images/hp1010m-point-01.webp"
@@ -1096,7 +1103,7 @@
               </p>
             </li>
           </ul>
-          <div class="hp26-gallery" data-hp26-gallery>
+          <div class="hp26-gallery" data-hp26-anim="up" data-hp26-gallery>
             <div class="hp26-gallery__main">
               <img
                 src="../images/hp1010m-g-a.webp"
@@ -1122,7 +1129,7 @@
               </button>
             </div>
           </div>
-          <div class="hp26-buy">
+          <div class="hp26-buy" data-hp26-anim="up">
             <p class="hp26-hb hp26-buy__price">
               <span>HP1010M-6A</span><span>S$198</span>
             </p>
@@ -1144,7 +1151,7 @@
           tabindex="0"
           hidden
         >
-          <div class="hp26-panel__head">
+          <div class="hp26-panel__head" data-hp26-anim="up">
             <h3 class="hp26-hb hp26-panel__series">The Dark Arts</h3>
             <span class="hp26-panel__line" aria-hidden="true"></span>
             <p class="hp26-panel__desc">
@@ -1154,7 +1161,7 @@
               Locket. A pair imbued with intellect and ambition.
             </p>
           </div>
-          <ul class="hp26-points">
+          <ul class="hp26-points" data-hp26-anim="stagger" data-hp26-stagger>
             <li class="hp26-point">
               <img
                 src="../images/hp1013q-point-01.webp"
@@ -1180,7 +1187,7 @@
               </p>
             </li>
           </ul>
-          <div class="hp26-gallery" data-hp26-gallery>
+          <div class="hp26-gallery" data-hp26-anim="up" data-hp26-gallery>
             <div class="hp26-gallery__main">
               <img
                 src="../images/hp1013q-g-a.webp"
@@ -1206,7 +1213,7 @@
               </button>
             </div>
           </div>
-          <div class="hp26-buy">
+          <div class="hp26-buy" data-hp26-anim="up">
             <p class="hp26-hb hp26-buy__price">
               <span>HP1013Q-6A</span><span>S$198</span>
             </p>
@@ -1219,10 +1226,11 @@
           </div>
         </div>
 
+        </div>
         <!-- satchel multi-pouch -->
         <article class="hp26-pouch" data-hp26-anim="up">
           <div class="hp26-pouch__inner">
-            <div class="hp26-pouch__img">
+            <div class="hp26-pouch__img" data-hp26-anim="img">
               <img
                 src="../images/hp-case06.webp"
                 width="900"
@@ -1290,7 +1298,7 @@
               Ravenclaw
             </h2>
           </div>
-          <div class="hp26-house__kv-photo">
+          <div class="hp26-house__kv-photo" data-hp26-anim="dissolve">
             <img
               src="../images/ravenclaw-hero.webp"
               width="1880"
@@ -1358,6 +1366,7 @@
           </button>
         </div>
 
+        <div class="hp26-panels">
         <!-- HP2009M-6A -->
         <div
           class="hp26-panel"
@@ -1366,7 +1375,7 @@
           aria-labelledby="hp26-tab-hp2009m"
           tabindex="0"
         >
-          <div class="hp26-panel__head">
+          <div class="hp26-panel__head" data-hp26-anim="up">
             <h3 class="hp26-hb hp26-panel__series">Hogwarts Houses</h3>
             <span class="hp26-panel__line" aria-hidden="true"></span>
             <p class="hp26-panel__desc">
@@ -1379,7 +1388,7 @@
               wisdom and intellect.
             </p>
           </div>
-          <ul class="hp26-points">
+          <ul class="hp26-points" data-hp26-anim="stagger" data-hp26-stagger>
             <li class="hp26-point">
               <img
                 src="../images/hp2009m-point-01.webp"
@@ -1420,7 +1429,7 @@
               </p>
             </li>
           </ul>
-          <div class="hp26-gallery" data-hp26-gallery>
+          <div class="hp26-gallery" data-hp26-anim="up" data-hp26-gallery>
             <div class="hp26-gallery__main">
               <img
                 src="../images/hp2009m-g-a.webp"
@@ -1446,7 +1455,7 @@
               </button>
             </div>
           </div>
-          <div class="hp26-buy">
+          <div class="hp26-buy" data-hp26-anim="up">
             <p class="hp26-hb hp26-buy__price">
               <span>HP2009M-6A</span><span>S$198</span>
             </p>
@@ -1468,7 +1477,7 @@
           tabindex="0"
           hidden
         >
-          <div class="hp26-panel__head">
+          <div class="hp26-panel__head" data-hp26-anim="up">
             <h3 class="hp26-hb hp26-panel__series">Quidditch</h3>
             <span class="hp26-panel__line" aria-hidden="true"></span>
             <p class="hp26-panel__desc">
@@ -1480,7 +1489,7 @@
               proud spirit of curiosity and discovery.
             </p>
           </div>
-          <ul class="hp26-points">
+          <ul class="hp26-points" data-hp26-anim="stagger" data-hp26-stagger>
             <li class="hp26-point">
               <img
                 src="../images/hp1011m-point-01.webp"
@@ -1521,7 +1530,7 @@
               </p>
             </li>
           </ul>
-          <div class="hp26-gallery" data-hp26-gallery>
+          <div class="hp26-gallery" data-hp26-anim="up" data-hp26-gallery>
             <div class="hp26-gallery__main">
               <img
                 src="../images/hp1011m-g-a.webp"
@@ -1547,7 +1556,7 @@
               </button>
             </div>
           </div>
-          <div class="hp26-buy">
+          <div class="hp26-buy" data-hp26-anim="up">
             <p class="hp26-hb hp26-buy__price">
               <span>HP1011M-6A</span><span>S$198</span>
             </p>
@@ -1569,7 +1578,7 @@
           tabindex="0"
           hidden
         >
-          <div class="hp26-panel__head">
+          <div class="hp26-panel__head" data-hp26-anim="up">
             <h3 class="hp26-hb hp26-panel__series">The Dark Arts</h3>
             <span class="hp26-panel__line" aria-hidden="true"></span>
             <p class="hp26-panel__desc">
@@ -1581,7 +1590,7 @@
               curiosity.
             </p>
           </div>
-          <ul class="hp26-points">
+          <ul class="hp26-points" data-hp26-anim="stagger" data-hp26-stagger>
             <li class="hp26-point">
               <img
                 src="../images/hp2012q-point-01.webp"
@@ -1609,7 +1618,7 @@
               </p>
             </li>
           </ul>
-          <div class="hp26-gallery" data-hp26-gallery>
+          <div class="hp26-gallery" data-hp26-anim="up" data-hp26-gallery>
             <div class="hp26-gallery__main">
               <img
                 src="../images/hp2012q-g-a.webp"
@@ -1635,7 +1644,7 @@
               </button>
             </div>
           </div>
-          <div class="hp26-buy">
+          <div class="hp26-buy" data-hp26-anim="up">
             <p class="hp26-hb hp26-buy__price">
               <span>HP2012Q-6A</span><span>S$198</span>
             </p>
@@ -1648,10 +1657,11 @@
           </div>
         </div>
 
+        </div>
         <!-- satchel multi-pouch -->
         <article class="hp26-pouch" data-hp26-anim="up">
           <div class="hp26-pouch__inner">
-            <div class="hp26-pouch__img">
+            <div class="hp26-pouch__img" data-hp26-anim="img">
               <img
                 src="../images/hp-case07.webp"
                 width="900"
@@ -1718,7 +1728,7 @@
               Hufflepuff
             </h2>
           </div>
-          <div class="hp26-house__kv-photo">
+          <div class="hp26-house__kv-photo" data-hp26-anim="dissolve">
             <img
               src="../images/hufflepuff-hero.webp"
               width="1880"
@@ -1786,6 +1796,7 @@
           </button>
         </div>
 
+        <div class="hp26-panels">
         <!-- HP1009M-6A -->
         <div
           class="hp26-panel"
@@ -1794,7 +1805,7 @@
           aria-labelledby="hp26-tab-hp1009m"
           tabindex="0"
         >
-          <div class="hp26-panel__head">
+          <div class="hp26-panel__head" data-hp26-anim="up">
             <h3 class="hp26-hb hp26-panel__series">Hogwarts Houses</h3>
             <span class="hp26-panel__line" aria-hidden="true"></span>
             <p class="hp26-panel__desc">
@@ -1807,7 +1818,7 @@
               effortless charm.
             </p>
           </div>
-          <ul class="hp26-points">
+          <ul class="hp26-points" data-hp26-anim="stagger" data-hp26-stagger>
             <li class="hp26-point">
               <img
                 src="../images/hp1009m-point-01.webp"
@@ -1849,7 +1860,7 @@
               </p>
             </li>
           </ul>
-          <div class="hp26-gallery" data-hp26-gallery>
+          <div class="hp26-gallery" data-hp26-anim="up" data-hp26-gallery>
             <div class="hp26-gallery__main">
               <img
                 src="../images/hp1009m-g-a.webp"
@@ -1875,7 +1886,7 @@
               </button>
             </div>
           </div>
-          <div class="hp26-buy">
+          <div class="hp26-buy" data-hp26-anim="up">
             <p class="hp26-hb hp26-buy__price">
               <span>HP1009M-6A</span><span>S$198</span>
             </p>
@@ -1897,7 +1908,7 @@
           tabindex="0"
           hidden
         >
-          <div class="hp26-panel__head">
+          <div class="hp26-panel__head" data-hp26-anim="up">
             <h3 class="hp26-hb hp26-panel__series">Quidditch</h3>
             <span class="hp26-panel__line" aria-hidden="true"></span>
             <p class="hp26-panel__desc">
@@ -1907,7 +1918,7 @@
               icon inside, this frame radiates sincere warmth.
             </p>
           </div>
-          <ul class="hp26-points">
+          <ul class="hp26-points" data-hp26-anim="stagger" data-hp26-stagger>
             <li class="hp26-point">
               <img
                 src="../images/hp2011m-point-01.webp"
@@ -1949,7 +1960,7 @@
               </p>
             </li>
           </ul>
-          <div class="hp26-gallery" data-hp26-gallery>
+          <div class="hp26-gallery" data-hp26-anim="up" data-hp26-gallery>
             <div class="hp26-gallery__main">
               <img
                 src="../images/hp2011m-g-a.webp"
@@ -1975,7 +1986,7 @@
               </button>
             </div>
           </div>
-          <div class="hp26-buy">
+          <div class="hp26-buy" data-hp26-anim="up">
             <p class="hp26-hb hp26-buy__price">
               <span>HP2011M-6A</span><span>S$198</span>
             </p>
@@ -1997,7 +2008,7 @@
           tabindex="0"
           hidden
         >
-          <div class="hp26-panel__head">
+          <div class="hp26-panel__head" data-hp26-anim="up">
             <h3 class="hp26-hb hp26-panel__series">The Dark Arts</h3>
             <span class="hp26-panel__line" aria-hidden="true"></span>
             <p class="hp26-panel__desc">
@@ -2007,7 +2018,7 @@
               pair carrying a spirit of honesty and dedication.
             </p>
           </div>
-          <ul class="hp26-points">
+          <ul class="hp26-points" data-hp26-anim="stagger" data-hp26-stagger>
             <li class="hp26-point">
               <img
                 src="../images/hp1014q-point-01.webp"
@@ -2033,7 +2044,7 @@
               </p>
             </li>
           </ul>
-          <div class="hp26-gallery" data-hp26-gallery>
+          <div class="hp26-gallery" data-hp26-anim="up" data-hp26-gallery>
             <div class="hp26-gallery__main">
               <img
                 src="../images/hp1014q-g-a.webp"
@@ -2059,7 +2070,7 @@
               </button>
             </div>
           </div>
-          <div class="hp26-buy">
+          <div class="hp26-buy" data-hp26-anim="up">
             <p class="hp26-hb hp26-buy__price">
               <span>HP1014Q-6A</span><span>S$198</span>
             </p>
@@ -2072,10 +2083,11 @@
           </div>
         </div>
 
+        </div>
         <!-- satchel multi-pouch -->
         <article class="hp26-pouch" data-hp26-anim="up">
           <div class="hp26-pouch__inner">
-            <div class="hp26-pouch__img">
+            <div class="hp26-pouch__img" data-hp26-anim="img">
               <img
                 src="../images/hp-case08.webp"
                 width="900"
