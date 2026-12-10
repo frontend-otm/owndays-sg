@@ -14,11 +14,36 @@
 
   // ---------- Smooth anchor scroll (CMS header is fixed after scrolling) ----------
   // SG CMS header: .l-header (Blade) or #header (Next.js); fixed after scrolling
-  function siteHeader() { return document.querySelector('.l-header, #header'); }
+
+  function siteHeader() {
+    var h = document.querySelector('.l-header, #header');
+    if (h) return h;
+    var els = document.elementsFromPoint ? document.elementsFromPoint(window.innerWidth / 2, 1) : [];
+    var best = null, bestBottom = 0;
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (root.contains(el)) continue;
+      var pos = getComputedStyle(el).position;
+      if (pos !== 'fixed' && pos !== 'sticky') continue;
+      var r = el.getBoundingClientRect();
+      if (r.top > 1 || r.height <= 0 || r.height > 200) continue; // skip full-screen overlays (menu drawer)
+      if (r.bottom > bestBottom) { best = el; bestBottom = r.bottom; }
+    }
+    return best;
+  }
+  
+  // Mobile / tablet (< 1024px): SG header is a fixed 58px bar
+  var SP_HEADER_H = 58;
+  var spMq = window.matchMedia('(max-width: 1023px)');
+  function headerBottom() {
+    if (spMq.matches) return SP_HEADER_H;
+    var header = siteHeader();
+    return header ? Math.max(0, Math.round(header.getBoundingClientRect().bottom)) : 0;
+  }
+
   var stickyNav = root.querySelector('[data-hp26-sticky-nav]');
   function headerOffset(target) {
-    var header = siteHeader();
-    var h = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+    var h = headerBottom();
     // target inside the house group -> the sticky house nav also covers it
     if (target && stickyNav && target !== stickyNav && stickyNav.parentElement.contains(target)) h += stickyNav.offsetHeight;
     return h;
@@ -31,8 +56,7 @@
     var last = -1, ticking = false;
     function sync() {
       ticking = false;
-      var header = siteHeader();
-      var h = header ? Math.max(0, Math.round(header.getBoundingClientRect().bottom)) : 0;
+      var h = headerBottom();
       if (h !== last) { last = h; root.style.setProperty('--hp26-hh', h + 'px'); }
     }
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
