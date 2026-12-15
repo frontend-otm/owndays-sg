@@ -35,7 +35,6 @@
     <!-- Stylesheet -->
     <link rel="stylesheet" href="https://static.lenskart.com/owndays/libs/normalize/normalize.min.css" />
     <link rel="stylesheet" href="https://static.lenskart.com/owndays/css/news/specials.css?v=1" />
-    <link rel="stylesheet" href="https://use.typekit.net/mkk6gdn.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" />
@@ -79,6 +78,11 @@
       }
     </style>
     <style>
+      @font-face { font-family: 'Founders Grotesk'; src: url("https://storage.owndays.com/fonts/FoundersGrotesk/v2/FoundersGrotesk-Light.woff2") format("woff2"), url("https://storage.owndays.com/fonts/FoundersGrotesk/v2/FoundersGrotesk-Light.woff") format("woff"); font-weight: 300; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'Founders Grotesk'; src: url("https://storage.owndays.com/fonts/FoundersGrotesk/v2/FoundersGrotesk-Regular.woff2") format("woff2"), url("https://storage.owndays.com/fonts/FoundersGrotesk/v2/FoundersGrotesk-Regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'Founders Grotesk'; src: url("https://storage.owndays.com/fonts/FoundersGrotesk/v2/FoundersGrotesk-Medium.woff2") format("woff2"), url("https://storage.owndays.com/fonts/FoundersGrotesk/v2/FoundersGrotesk-Medium.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'Founders Grotesk'; src: url("https://storage.owndays.com/fonts/FoundersGrotesk/v2/FoundersGrotesk-Semibold.woff2") format("woff2"), url("https://storage.owndays.com/fonts/FoundersGrotesk/v2/FoundersGrotesk-Semibold.woff") format("woff"); font-weight: 600; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'Founders Grotesk'; src: url("https://storage.owndays.com/fonts/FoundersGrotesk/v2/FoundersGrotesk-Bold.woff2") format("woff2"), url("https://storage.owndays.com/fonts/FoundersGrotesk/v2/FoundersGrotesk-Bold.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
       :root {
         --font-cinzel: 'Cinzel', serif;
         --u: calc(min(100vw, 600px) / 390);
@@ -116,7 +120,7 @@
       .l-marvel-doomsday.l-marvel-doomsday img { margin-bottom: 0; }
       .l-marvel-doomsday.l-marvel-doomsday p { margin-bottom: 0; }
       .l-marvel-doomsday { font-family: var(--font-base); letter-spacing: normal; line-height: 1; -webkit-font-smoothing: antialiased; }
-      .l-marvel-doomsday * { margin: 0; padding: 0; line-height: inherit; box-sizing: border-box; }
+      :where(.l-marvel-doomsday) * { margin: 0; padding: 0; line-height: inherit; box-sizing: border-box; }
       .l-marvel-doomsday .font-founders { font-family: 'Founders Grotesk', var(--font-base); }
       .l-marvel-doomsday :is(h1, h2, h3, h4, h5, h6):not(.font-cinzel) { font-family: var(--font-base); }
       .l-marvel-doomsday :is(h1, h2, h3, h4, h5, h6) span { font-weight: inherit; }
@@ -126,6 +130,7 @@
       .l-marvel-doomsday a:hover :is(picture, img) { opacity: 1; }
       .l-marvel-doomsday img { max-width: none; }
       :where(.l-marvel-doomsday) img { height: auto; }
+      .l-marvel-doomsday .product-slider.hidden { display: none !important; }
       .js-credit.is-on-light { color: #000 !important; }
       @keyframes title-reveal {
         from { opacity: 0; letter-spacing: calc(var(--ls, 0px) + var(--lsx, 0.26em)); filter: blur(8px); }
@@ -738,20 +743,20 @@
         </section>
 
         <!-- Case -->
-        <section id="case" class="lp-container pt-[calc(100*var(--u))] md:relative md:left-[calc(19*var(--u))] md:flex md:items-center md:justify-center md:gap-[calc(80*var(--u))]">
-          <div class="text-center md:w-[calc(489*var(--u))]" data-aos="fade" data-aos-duration="1000">
-            <h2 data-flare-at="0" data-flare-frac="0.266" data-flare-y="0.186" data-flare-sp-frac="0.24" data-flare-sp-y="0.193" class="js-chars is-static relative inline-block font-cinzel font-[600] text-[28px] leading-[1.2] [--ls:0.56px] tracking-[var(--ls)] whitespace-nowrap md:text-[calc(44*var(--u))] md:[--ls:0.88px]"><span class="text-silver block">Original Case &amp;</span><span class="text-silver block">Cleaning Cloth Set</span><img class="flare absolute left-0 top-0 w-[14px] aspect-square md:w-[calc(21*var(--u))]" src="https://storage.owndays.com/images/specials/products/marvel-doomsday/svg/sparkle.svg" alt="" width="1" height="1" /></h2>
-            <p class="mt-[24px] font-[400] text-[13px] leading-[1.8] tracking-[var(--lsb)] md:mt-[40px] md:text-[14px]">A sleek black PU leather glasses case<br class="md:hidden"> and <br class="hidden md:inline">an Avengers-printed cleaning cloth<br>come together in a premium<br class="md:hidden"> MARVEL-printed box.</p>
-            <p class="mt-[12px] font-[500] text-[13px] leading-[1.8] tracking-[var(--lsb)] md:mt-[16px] md:text-[14px]">Exclusively available<br class="md:hidden"> with the purchase of a frame<br>from the MARVEL | OWNDAYS collection.</p>
+        <section id="case" class="lp-container pt-[calc(100*var(--u))] md:[--c:min(1px,calc(100vw/1440))] md:relative md:left-[calc(19*var(--c))] md:flex md:items-center md:justify-center md:gap-[calc(80*var(--c))]">
+          <div class="text-center md:w-max md:shrink-0" data-aos="fade" data-aos-duration="1000">
+            <h2 data-flare-at="0" data-flare-frac="0.266" data-flare-y="0.186" data-flare-sp-frac="0.24" data-flare-sp-y="0.193" class="js-chars is-static relative inline-block font-cinzel font-[600] text-[28px] leading-[1.2] [--ls:0.56px] tracking-[var(--ls)] whitespace-nowrap md:text-[calc(44*var(--c))] md:[--ls:0.88px]"><span class="text-silver block">Original Case &amp;</span><span class="text-silver block">Cleaning Cloth Set</span><img class="flare absolute left-0 top-0 w-[14px] aspect-square md:w-[calc(21*var(--u))]" src="https://storage.owndays.com/images/specials/products/marvel-doomsday/svg/sparkle.svg" alt="" width="1" height="1" /></h2>
+            <p class="mt-[24px] font-[400] text-[13px] leading-[1.8] tracking-[var(--lsb)] md:mt-[40px] md:text-[length:clamp(11px,calc(14*var(--c)),14px)]">A sleek black PU leather glasses case<br class="md:hidden"> and <br class="hidden md:inline">an Avengers-printed cleaning cloth<br>come together in a premium<br class="md:hidden"> MARVEL-printed box.</p>
+            <p class="mt-[12px] font-[500] text-[13px] leading-[1.8] tracking-[var(--lsb)] md:mt-[16px] md:text-[length:clamp(11px,calc(14*var(--c)),14px)]">Exclusively available<br class="md:hidden"> with the purchase of a frame<br>from the MARVEL | OWNDAYS collection.</p>
           </div>
-          <img class="block w-[min(474px,calc(340*var(--u)))] aspect-square mx-auto mt-[50px] md:w-[calc(474*var(--u))] md:!mx-0 md:mt-0" src="https://storage.owndays.com/images/specials/products/marvel-doomsday/case.webp" srcset="https://storage.owndays.com/images/specials/products/marvel-doomsday/case@2x.webp 2x, https://storage.owndays.com/images/specials/products/marvel-doomsday/case@3x.webp 3x" width="1" height="1" alt="Original Case &amp; Cleaning Cloth Set" loading="lazy" style="--d:1" data-aos="settle" />
+          <img class="block w-[min(474px,calc(340*var(--u)))] aspect-square mx-auto mt-[50px] md:w-[calc(474*var(--c))] md:!mx-0 md:mt-0" src="https://storage.owndays.com/images/specials/products/marvel-doomsday/case.webp" srcset="https://storage.owndays.com/images/specials/products/marvel-doomsday/case@2x.webp 2x, https://storage.owndays.com/images/specials/products/marvel-doomsday/case@3x.webp 3x" width="1" height="1" alt="Original Case &amp; Cleaning Cloth Set" loading="lazy" style="--d:1" data-aos="settle" />
         </section>
 
         <!-- Notes -->
         <section id="notes" class="lp-container pt-[calc(100*var(--u))]">
           <span class="divider block mx-auto w-[calc(230*var(--u))] md:w-[calc(355*var(--u))]" aria-hidden="true" data-aos="line"></span>
           <h2 class="mt-[calc(85*var(--u))] md:mt-[calc(88*var(--u))] text-silver font-cinzel font-[600] text-center text-[20px] leading-[1.2] tracking-[0.4px] md:text-[24px] md:tracking-[0.48px]">NOTES</h2>
-          <ul class="list-none w-[calc(320*var(--u))] mx-auto mt-[16px] md:w-fit md:max-w-[640px]">
+          <ul class="list-none w-[calc(320*var(--u))] mx-auto mt-[16px] md:w-fit">
             <li class="relative pl-[10px] font-[400] text-[length:var(--notes-sp)] leading-[1.8] tracking-[var(--lsb)] md:pl-[11px] md:text-[12px] before:content-['*'] before:absolute before:left-0">Not valid in conjunction with other discounts, promotions and/or privileges</li>
             <li class="relative pl-[10px] font-[400] text-[length:var(--notes-sp)] leading-[1.8] tracking-[var(--lsb)] md:pl-[11px] md:text-[12px] before:content-['*'] before:absolute before:left-0">No cancellation, refund, exchange or change of order details once an order is placed</li>
             <li class="relative pl-[10px] font-[400] text-[length:var(--notes-sp)] leading-[1.8] tracking-[var(--lsb)] md:pl-[11px] md:text-[12px] before:content-['*'] before:absolute before:left-0">Resale or transfer is strictly prohibited</li>
@@ -1089,6 +1094,33 @@
           });
         });
       });
+    </script>
+    <script>
+      // Below 768px the CMS wrapper adds side padding (can differ per page layout): make the LP full-bleed whatever it is
+      (function () {
+        var el = document.querySelector('.l-marvel-doomsday');
+        if (!el) return;
+        function fit() {
+          el.style.marginLeft = '';
+          el.style.marginBottom = '';
+          el.style.width = '';
+          if (window.innerWidth >= 768) return;
+          var left = el.getBoundingClientRect().left;
+          if (left !== 0 || el.offsetWidth !== document.documentElement.clientWidth) {
+            el.style.marginLeft = -left + 'px';
+            el.style.width = document.documentElement.clientWidth + 'px';
+          }
+          var footer = document.querySelector('footer');
+          if (footer) {
+            var gap = footer.getBoundingClientRect().top - el.getBoundingClientRect().bottom;
+            // +1px overlap hides the sub-pixel seam when the LP height is fractional
+            if (gap > 0) el.style.marginBottom = -(Math.ceil(gap) + 1) + 'px';
+          }
+        }
+        fit();
+        window.addEventListener('load', fit);
+        window.addEventListener('resize', fit);
+      })();
     </script>
   </body>
 </html>
